@@ -55,17 +55,16 @@ prop_mass = prop_mass_lbm * LBM_TO_KG;
 ull_frac = 0.05; 
 
 %% INITIAL CALCULATIONS %%
-m_fuel =43.47826087* LBM_TO_KG; % in kg
-m_lox = 59.02173913* LBM_TO_KG; % in kg
-fprintf('LOX ullage prefire temp:  %.1f K\n', T_ullage_prefire_lox);
-fprintf('Fuel ullage prefire temp: %.1f K\n', T_ullage_prefire_fuel);
-mdot_total = (m_fuel + m_lox) / burn_time;
-mdot_fuel = mdot_total / (1 + OF);
-mdot_lox = mdot_total - mdot_fuel;
+m_fuel = prop_mass / (1 + OF);        % kg, from 100 lbm total at OF=1.30
+m_lox  = prop_mass - m_fuel;          % kg
 
-V_lox_liquid = m_lox / rho_lox;
+mdot_total = prop_mass / burn_time;
+mdot_fuel  = mdot_total / (1 + OF);
+mdot_lox   = mdot_total - mdot_fuel;
+
+V_lox_liquid  = m_lox  / rho_lox;
 V_fuel_liquid = m_fuel / rho_fuel;
-fprintf('V of LOX liquid:  %.3f L\n', V_lox_liquid * 1e3);
+fprintf('V of LOX liquid:  %.3f L\n', V_lox_liquid  * 1e3);
 fprintf('V of Fuel liquid: %.3f L\n', V_fuel_liquid * 1e3);
 %V_lox_tank  = V_lox_liquid  / (1 - ull_frac);   % 23.88 L
 %V_fuel_tank = V_fuel_liquid / (1 - ull_frac);   % 24.32 L
