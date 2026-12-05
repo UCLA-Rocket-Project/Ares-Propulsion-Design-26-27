@@ -12,14 +12,14 @@ OF = 1.30;
 prop_mass_lbm = 100; % lbm
 burn_time = 14.91; % s
 
-V_lox_tank_L = 25.0; % L
-V_fuel_tank_L = 25.0; % L
+V_lox_tank_L = 26.838;   % L  (from actual geometry: 1637.82 in³)
+V_fuel_tank_L = 24.733;  % L  (from actual geometry: 1509.24 in³)
 V_copv_L = 12.0; % L
 
-rho_lox = 1129.6; % kg/m^3
+rho_lox = 1049.07; % kg/m^3 0.0379 lb/in3
 rho_fuel = 853.4; % kg/m^3 (75 wt% ethanol, 25 wt% water at 480 psi, which is burn tank pressure)
 
-P_copv_start_psi = 4400; % pressure BEFORE ISO VALVE OPENS (tanks at ambien), psi
+P_copv_start_psi = 4500; % pressure BEFORE ISO VALVE OPENS (tanks at ambien), psi
 T_copv_start = 323.15; % K
 polytropic_n = 1.667; % COPV polytropic exponent, assume isentropic process, for He, gamma=1.667
 
@@ -48,25 +48,27 @@ P_tank_burn = P_tank_burn_psi * PSI_TO_PA;
 P_copv = P_copv_start_psi * PSI_TO_PA;
 
 V_copv = V_copv_L * L_TO_M3;
-%%V_lox_tank = V_lox_tank_L * L_TO_M3;
-%%V_fuel_tank = V_fuel_tank_L * L_TO_M3;
+V_lox_tank = V_lox_tank_L * L_TO_M3;
+V_fuel_tank = V_fuel_tank_L * L_TO_M3;
 
 prop_mass = prop_mass_lbm * LBM_TO_KG;
 ull_frac = 0.05; 
 
 %% INITIAL CALCULATIONS %%
-m_fuel = prop_mass / (1 + OF);
-m_lox = prop_mass - m_fuel;
+m_fuel =43.47826087* LBM_TO_KG; % in kg
+m_lox = 59.02173913* LBM_TO_KG; % in kg
 fprintf('LOX ullage prefire temp:  %.1f K\n', T_ullage_prefire_lox);
 fprintf('Fuel ullage prefire temp: %.1f K\n', T_ullage_prefire_fuel);
-mdot_total = prop_mass / burn_time;
+mdot_total = (m_fuel + m_lox) / burn_time;
 mdot_fuel = mdot_total / (1 + OF);
 mdot_lox = mdot_total - mdot_fuel;
 
 V_lox_liquid = m_lox / rho_lox;
 V_fuel_liquid = m_fuel / rho_fuel;
-V_lox_tank  = V_lox_liquid  / (1 - ull_frac);   % 23.88 L
-V_fuel_tank = V_fuel_liquid / (1 - ull_frac);   % 24.32 L
+fprintf('V of LOX liquid:  %.3f L\n', V_lox_liquid * 1e3);
+fprintf('V of Fuel liquid: %.3f L\n', V_fuel_liquid * 1e3);
+%V_lox_tank  = V_lox_liquid  / (1 - ull_frac);   % 23.88 L
+%V_fuel_tank = V_fuel_liquid / (1 - ull_frac);   % 24.32 L
 
 V_ullage_lox = V_lox_tank - V_lox_liquid;
 V_ullage_fuel = V_fuel_tank - V_fuel_liquid;
